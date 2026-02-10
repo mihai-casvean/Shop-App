@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Shop_App.ViewModels"
+             x:Class="Shop_App.Views.RegisterPage"
+             x:DataType="viewmodels:RegisterViewModel"
+             Title="Register">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Create new account" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#512BD4"/>
+
+            <Entry Placeholder="User Name" Text="{Binding Username}" />
+            <Entry Placeholder="Full Name" Text="{Binding FullName}" />
+            <Entry Placeholder="Password" IsPassword="True" Text="{Binding Password}" />
+
+            <Button Text="Create" 
+                    Command="{Binding RegisterCommand}" 
+                    BackgroundColor="#512BD4" 
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"/>
+
+            <Button Text="Back to Login" 
+                    Command="{Binding GoBackCommand}" 
+                    BackgroundColor="Transparent" 
+                    TextColor="Gray"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

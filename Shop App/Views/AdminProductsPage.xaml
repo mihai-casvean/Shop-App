@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Shop_App.ViewModels"
+             xmlns:models="clr-namespace:Shop_App.Models"
+             x:Class="Shop_App.Views.AdminProductsPage"
+             x:DataType="viewmodels:AdminProductsViewModel"
+             Title="Products Management">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="10" RowSpacing="10">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Search products..."
+                   TextChanged="SearchBar_TextChanged"/>
+
+        <RefreshView Grid.Row="1" Command="{Binding LoadProductsCommand}">
+            <CollectionView ItemsSource="{Binding Products}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Product">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="Red"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:AdminProductsViewModel}}, Path=DeleteProductCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border Padding="10" Margin="0,5" StrokeShape="RoundRectangle 10" Stroke="LightGray">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                                        <Label Text="{Binding Stock, StringFormat='Stock: {0}'}" TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding Price, StringFormat='{0:C}'}" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#512BD4"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="2"
+                Text="+ Add Product"
+                Command="{Binding GoToAddProductCommand}"
+                Margin="0,10,0,0"
+                BackgroundColor="#512BD4"
+                TextColor="White"/>
+    </Grid>
+</ContentPage>

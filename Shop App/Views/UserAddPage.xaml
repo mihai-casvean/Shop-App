@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Shop_App.ViewModels"
+             x:Class="Shop_App.Views.UserAddPage"
+             x:DataType="viewmodels:UserAddViewModel"
+             Title="Add User">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="Create New User" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="Username" 
+                   Text="{Binding Username}" 
+                   ClearButtonVisibility="WhileEditing" />
+
+            <Entry Placeholder="Password" 
+                   IsPassword="True"
+                   Text="{Binding Password}" 
+                   ClearButtonVisibility="WhileEditing" />
+
+            <Entry Placeholder="Full Name" 
+                   Text="{Binding FullName}" 
+                   ClearButtonVisibility="WhileEditing" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Select Role:" TextColor="Gray" FontSize="14"/>
+                <Border Stroke="LightGray" StrokeShape="RoundRectangle 5" Padding="5,0">
+                    <Picker ItemsSource="{Binding Roles}" 
+                            SelectedItem="{Binding SelectedRole}"
+                            Title="Select a role" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Button Text="Save User" 
+                    Command="{Binding SaveCommand}" 
+                    BackgroundColor="#512BD4" 
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

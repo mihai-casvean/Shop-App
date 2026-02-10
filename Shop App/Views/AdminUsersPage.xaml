@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Shop_App.ViewModels"
+             xmlns:models="clr-namespace:Shop_App.Models"
+             x:Class="Shop_App.Views.AdminUsersPage"
+             x:DataType="viewmodels:AdminUsersViewModel"
+             Title="Users Control">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="10" RowSpacing="10">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Search users..."
+                   TextChanged="SearchBar_TextChanged"
+                   BackgroundColor="Transparent"/>
+
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding LoadUsersCommand}" 
+                     IsRefreshing="{Binding IsBusy}">
+
+            <CollectionView ItemsSource="{Binding Users}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:User">
+
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="Red"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:AdminUsersViewModel}}, Path=DeleteUserCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border StrokeShape="RoundRectangle 10"
+                                    Stroke="LightGray"
+                                    Padding="10"
+                                    Margin="0,5"
+                                    BackgroundColor="White">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding FullName}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="16"
+                                           TextColor="Black"/>
+
+                                    <Label Text="{Binding Username}" 
+                                           TextColor="Gray"
+                                           FontSize="14"/>
+
+                                    <Label Text="{Binding Role}" 
+                                           TextColor="{AppThemeBinding Light=#512BD4, Dark=#AC99EA}" 
+                                           FontSize="12"
+                                           FontAttributes="Italic"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="2"
+                Text="+ Add User"
+                Command="{Binding GoToAddUserCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                HeightRequest="50"/>
+    </Grid>
+</ContentPage>
